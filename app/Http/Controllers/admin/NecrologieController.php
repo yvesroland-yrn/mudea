@@ -114,7 +114,7 @@ class NecrologieController extends Controller
             'famille' => 'nullable|string|max:200',
             'annonce' => 'required|string',
             'programme' => 'nullable|string',
-            'date_obseques' => 'nullable|date',
+            'date_obseques' => 'nullable|date|after_or_equal:date_deces',
             'lieu_obseques' => 'nullable|string|max:150',
             'contact' => 'nullable|string|max:150',
             'statut' => 'required|in:brouillon,en_attente,publie,archive',
@@ -124,6 +124,7 @@ class NecrologieController extends Controller
             'date_deces.before_or_equal' => 'La date du décès ne peut pas être dans le futur.',
             'date_naissance.before_or_equal' => 'La date de naissance doit précéder la date du décès.',
             'annonce.required' => "Le texte de l'avis (faire-part) est obligatoire.",
+            'date_obseques.after_or_equal' => 'La date des obsèques doit être postérieure à la date du décès.',
             'photo.image' => 'La photo doit être une image.',
             'photo.max' => 'La photo ne peut pas dépasser 2 Mo.',
         ]);

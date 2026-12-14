@@ -86,6 +86,7 @@
                 <label for="date_obseques">Date des obsèques</label>
                 <input type="date" id="date_obseques" name="date_obseques"
                     value="{{ old('date_obseques', $avis->date_obseques?->format('Y-m-d')) }}">
+                @error('date_obseques') <span class="necro-error">{{ $message }}</span> @enderror
             </div>
 
             <div class="necro-field">
