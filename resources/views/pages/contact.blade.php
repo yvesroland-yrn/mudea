@@ -620,7 +620,7 @@
                 </div>
 
                 <div class="map-info">
-                    <strong>MUDEA – Mutuelle de Développement d'Andé</strong>
+                    <strong>MUDEA – Mutuelle pour le Développement d'Andé</strong>
                     <p>Village officiel, Sous-préfecture d'Agne,<br>Région de la Nde, Côte d'Ivoire</p>
                 </div>
 

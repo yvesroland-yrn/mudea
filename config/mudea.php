@@ -3,8 +3,8 @@
 return [
     'brand' => [
         'name' => 'MUDEA',
-        'logo' => 'images/logo-mudea.png',
-        'full_name' => "Mutuelle de Developpement d'Ande",
+        'logo' => 'images/logo.png',
+        'full_name' => "Mutuelle pour le Développement d'Andé",
         'tagline' => 'Notre village, notre force, notre developpement',
         'location' => "Ande, Cote d'Ivoire",
     ],
@@ -29,7 +29,7 @@ return [
     'footer' => [
         'about' => [
             'title' => 'MUDEA',
-            'subtitle' => "Mutuelle de Developpement d'Ande",
+            'subtitle' => "Mutuelle pour le Développement d'Andé",
             'lines' => [
                 'Site frontend simple et clair',
                 'Base ideale pour un debutant',
@@ -47,7 +47,7 @@ return [
             ['label' => 'Contact', 'route' => 'contact'],
         ],
         'bottom' => [
-            'copyright' => '(c) 2026 MUDEA - Mutuelle de Developpement d\'Ande.',
+            'copyright' => "(c) 2026 MUDEA - Mutuelle pour le Développement d'Andé.",
             'legal' => 'Mentions legales',
             'privacy' => 'Politique de confidentialite',
         ],
@@ -56,7 +56,7 @@ return [
         'home' => [
             'title' => 'MUDEA',
             'eyebrow' => 'Portail officiel',
-            'subtitle' => "Mutuelle de Developpement d'Ande",
+            'subtitle' => "Mutuelle pour le Développement d'Andé",
             'slogan' => 'Notre village, notre force, notre developpement',
             'intro' => 'Un frontend simple pour presenter la MUDEA, ses pages institutionnelles, ses projets et ses actualites.',
             'image' => 'hero-village.jpg',

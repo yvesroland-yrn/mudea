@@ -6,7 +6,7 @@
                 <img src="{{ asset('images/logo.png') }}" alt="Logo MUDEA" class="footer-logo-img">
                 <div class="footer-logo-text">
                     <span class="footer-logo-name">MUDEA</span>
-                    <span class="footer-logo-sub">Mutuelle de D&eacute;veloppement<br>d'And&eacute;</span>
+                    <span class="footer-logo-sub">Mutuelle pour le D&eacute;veloppement<br>d'And&eacute;</span>
                 </div>
             </a>
         </div>
@@ -95,7 +95,7 @@
     </div>
 
     <div class="footer-bottom">
-        &copy; {{ date('Y') }} MUDEA - Mutuelle de D&eacute;veloppement d'And&eacute;. Tous droits r&eacute;serv&eacute;s.
+        &copy; {{ date('Y') }} MUDEA - Mutuelle pour le D&eacute;veloppement d'And&eacute;. Tous droits r&eacute;serv&eacute;s.
     </div>
 
     <style>

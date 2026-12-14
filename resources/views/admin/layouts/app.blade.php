@@ -497,7 +497,7 @@
             <div class="sidebar-logo-placeholder" style="display:none;">M</div>
             <div class="sidebar-logo-text">
                 <strong>MUDEA</strong>
-                <span>Mutuelle de Développement<br>Durable</span>
+                <span>Mutuelle pour le Développement<br>d'Andé</span>
             </div>
         </div>
 
@@ -691,7 +691,7 @@
         </main>
 
         <footer class="admin-footer">
-            &copy; {{ date('Y') }} MUDEA - Mutuelle de Développement Durable. Tous droits réservés.
+            &copy; {{ date('Y') }} MUDEA - Mutuelle pour le Développement d'Andé. Tous droits réservés.
         </footer>
     </div>
 

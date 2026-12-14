@@ -20,7 +20,7 @@
                     <tr>
                         <td style="background-color:#1B5E3C; padding:32px 40px; text-align:center;">
                             <p style="margin:0; font-size:22px; font-weight:bold; letter-spacing:1px; color:#ffffff;">MUDEA</p>
-                            <p style="margin:4px 0 0; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#C9A227;">Mutuelle de Développement d'Andé</p>
+                            <p style="margin:4px 0 0; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#C9A227;">Mutuelle pour le Développement d'Andé</p>
                         </td>
                     </tr>
 

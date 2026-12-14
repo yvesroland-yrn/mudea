@@ -572,7 +572,7 @@
                 </div>
                 <div class="logo-text">
                     <h3>MUDEA</h3>
-                    <p>Mutuelle de Développement d'Andé</p>
+                    <p>Mutuelle pour le Développement d'Andé</p>
                 </div>
             </div>
 
@@ -693,7 +693,7 @@
 
                 <h2>Bienvenue sur<br>l'espace <span>MUDEA</span></h2>
 
-                <p>Gérez vos informations, consultez les actualités et accédez facilement aux services de la Mutuelle de
+                <p>Gérez vos informations, consultez les actualités et accédez facilement aux services de la Mutuelle pour le
                     Développement d'Andé.</p>
 
                 <ul class="features">

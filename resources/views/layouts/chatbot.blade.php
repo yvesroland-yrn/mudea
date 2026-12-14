@@ -563,7 +563,7 @@
             contribution: "Les membres de la MUDEA participent par une cotisation annuelle ainsi que des contributions ponctuelles aux projets communautaires. Le montant et les modalités de versement sont précisés dans le règlement intérieur, disponible auprès du secrétariat ou sur la page \"La Mutuelle\".",
             projet: "Plusieurs projets sont en cours : la réhabilitation du château d'eau du village, la construction du complexe scolaire d'excellence et des actions de reboisement communautaire. Le détail de chaque projet est disponible dans la rubrique \"Projets\" du site.",
             education: "La MUDEA accompagne l'éducation des enfants d'Andé à travers des bourses scolaires, du soutien pédagogique et la construction d'infrastructures éducatives. Retrouvez le détail de ces actions dans la rubrique \"Éducation\" du site.",
-            general: "La MUDEA (Mutuelle de Développement d'Andé) est une association de solidarité communautaire qui accompagne ses membres dans les domaines de l'entraide, de l'éducation et du développement local. Parcourez les rubriques du site pour en savoir plus, ou posez-moi une question précise."
+            general: "La MUDEA (Mutuelle pour le Développement d'Andé) est une association de solidarité communautaire qui accompagne ses membres dans les domaines de l'entraide, de l'éducation et du développement local. Parcourez les rubriques du site pour en savoir plus, ou posez-moi une question précise."
         };
 
         const MENU_OPTIONS = [{

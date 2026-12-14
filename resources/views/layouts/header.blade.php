@@ -5,7 +5,7 @@
             <img src="{{ asset('images/logo.png') }}" alt="Logo MUDEA" class="logo-img">
             <div class="logo-text">
                 <span class="logo-name">MUDEA</span>
-                <span class="logo-subtitle">Mutuelle de D&eacute;veloppement<br>d'And&eacute;</span>
+                <span class="logo-subtitle">Mutuelle pour le D&eacute;veloppement<br>d'And&eacute;</span>
             </div>
         </a>
 

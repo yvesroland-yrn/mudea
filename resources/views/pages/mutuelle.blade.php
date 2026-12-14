@@ -486,7 +486,7 @@
     <h1 class="hero-title">La Mutuelle</h1>
     <p class="hero-subtitle">Notre histoire, notre mission, notre engagement</p>
     <p class="hero-desc">
-      La Mutuelle de Développement d'Andé (MUDEA) œuvre pour le bien-être des populations
+      La Mutuelle pour le Développement d'Andé (MUDEA) œuvre pour le bien-être des populations
       à travers la solidarité, l'éducation, la culture et le développement durable.
     </p>
     <div class="hero-btns">
