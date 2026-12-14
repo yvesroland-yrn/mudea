@@ -158,6 +158,11 @@
             color: var(--green);
         }
 
+        .badge--en_attente {
+            background: #fff8e1;
+            color: #b26a00;
+        }
+
         .badge--brouillon {
             background: #eceff1;
             color: #546e7a;
@@ -228,10 +233,7 @@
             <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:16px;">
                 <h1 class="show-title">{{ $actualite->titre }}</h1>
                 <span class="badge badge--{{ $actualite->statut }}">
-                    @if ($actualite->statut === 'publie') Publié
-                    @elseif($actualite->statut === 'brouillon') Brouillon
-                    @else Archivé
-                    @endif
+                    {{ \App\Support\Editorial::label($actualite->statut) }}
                 </span>
             </div>
             <div class="show-meta">

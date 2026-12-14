@@ -23,7 +23,7 @@ class ActualiteRequest extends FormRequest
             'titre' => 'required|string|max:120',
             'slug' => 'nullable|string|max:255',
             'categorie' => 'required|in:projets,education,communaute,culture,sante,actualite',
-            'statut' => 'required|in:brouillon,publie,archive',
+            'statut' => 'required|in:brouillon,en_attente,publie,archive',
             'auteur' => 'nullable|string|max:255',
             'date_publication' => 'nullable|date',
             'resume' => 'required|string|max:300',
@@ -37,7 +37,9 @@ class ActualiteRequest extends FormRequest
 
         // Pour l'édition, le slug doit être unique sauf pour l'enregistrement actuel
         if ($this->isMethod('put') || $this->isMethod('patch')) {
-            $rules['slug'] = 'nullable|string|max:255|unique:actualites,slug,' . $this->route('actualite');
+            $rules['slug'] = 'nullable|string|max:255|unique:actualites,slug,' . $this->route('id');
+            // En modification, l'image existante est conservée si aucune nouvelle n'est envoyée
+            $rules['image'] = 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048';
         } elseif ($this->filled('slug')) {
             // Pour la création, le slug doit être unique seulement s'il est fourni manuellement
             $rules['slug'] = 'nullable|string|max:255|unique:actualites,slug';

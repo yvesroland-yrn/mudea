@@ -24,6 +24,8 @@ class Actualite extends Model
         'vues',
         'epingle',
         'user_id',
+        'validated_by',
+        'validated_at',
     ];
 
     protected $casts = [
@@ -31,11 +33,22 @@ class Actualite extends Model
         'date_publication' => 'date',
         'epingle' => 'boolean',
         'vues' => 'integer',
+        'validated_at' => 'datetime',
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function validateur()
+    {
+        return $this->belongsTo(User::class, 'validated_by');
+    }
+
+    public function scopeEnAttente($query)
+    {
+        return $query->where('statut', 'en_attente');
     }
 
     public function scopePublie($query)

@@ -285,6 +285,21 @@
             color: #546e7a;
         }
 
+        .status--en_attente {
+            background: #fff8e1;
+            color: #b26a00;
+        }
+
+        .btn-icon--ok {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .btn-icon--ko {
+            background: #fdecea;
+            color: #c62828;
+        }
+
         .status--archive {
             background: #fff3e0;
             color: #e65100;
@@ -860,6 +875,7 @@
         <select name="statut" class="filter-input">
             <option value="">Tous statuts</option>
             <option value="publie" {{ request('statut') == 'publie' ? 'selected' : '' }}>Publié</option>
+            <option value="en_attente" {{ request('statut') == 'en_attente' ? 'selected' : '' }}>En attente de validation</option>
             <option value="brouillon" {{ request('statut') == 'brouillon' ? 'selected' : '' }}>Brouillon</option>
             <option value="archive" {{ request('statut') == 'archive' ? 'selected' : '' }}>Archivé</option>
         </select>
@@ -912,13 +928,7 @@
                     <td>
                         <span class="status-badge status--{{ $actualite->statut }}">
                             <i class="fas fa-circle" style="font-size:.4rem;"></i>
-                            @if ($actualite->statut === 'publie')
-                                Publié
-                            @elseif($actualite->statut === 'brouillon')
-                                Brouillon
-                            @else
-                                Archivé
-                            @endif
+                            {{ \App\Support\Editorial::label($actualite->statut) }}
                         </span>
                     </td>
                     <td>{{ $actualite->auteur ?? 'Admin MUDEA' }}</td>
@@ -931,6 +941,23 @@
                                 title="Voir"><i class="fas fa-eye"></i></a>
                             <a href="{{ route('admin.actualites.edit', $actualite->id) }}" class="btn-icon btn-icon--edit"
                                 title="Modifier"><i class="fas fa-pen"></i></a>
+                            @if ($actualite->statut === 'en_attente' && Auth::user()->canPublish())
+                                <form action="{{ route('admin.actualites.valider', $actualite->id) }}" method="POST"
+                                    style="display:inline;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn-icon btn-icon--ok" title="Valider et publier"><i
+                                            class="fas fa-check"></i></button>
+                                </form>
+                                <form action="{{ route('admin.actualites.rejeter', $actualite->id) }}" method="POST"
+                                    style="display:inline;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn-icon btn-icon--ko" title="Refuser (renvoyer en brouillon)"
+                                        onclick="return confirm('Renvoyer cette actualité en brouillon ?')"><i
+                                            class="fas fa-xmark"></i></button>
+                                </form>
+                            @endif
                             <form action="{{ route('admin.actualites.destroy', $actualite->id) }}" method="POST"
                                 style="display:inline;">
                                 @csrf

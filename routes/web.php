@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BureauMemberController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\NecrologieController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -12,6 +13,7 @@ use App\Http\Controllers\admin\ActualiteController as Actualite;
 use App\Http\Controllers\admin\VieCoutumeController as VieCoutume;
 use App\Http\Controllers\admin\EducationController as Education;
 use App\Http\Controllers\Admin\CommunauteController as Communaute;
+use App\Http\Controllers\admin\NecrologieController as AdminNecrologie;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,6 +39,8 @@ Route::get('/projets/{slug}', [PageController::class, 'projetsDetail'])->name('p
 Route::get('/transparence', [PageController::class, 'transparence'])->name('transparence');
 Route::get('/actualites', [PageController::class, 'actualites'])->name('actualites');
 Route::get('/actualites/{slug}', [PageController::class, 'actualitesDetail'])->name('actualites.detail');
+Route::get('/necrologie', [NecrologieController::class, 'index'])->name('necrologie');
+Route::get('/necrologie/{slug}', [NecrologieController::class, 'show'])->name('necrologie.detail');
 Route::get('/partenaires', [PageController::class, 'partenaires'])->name('partenaires');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
@@ -105,8 +109,26 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::put('/{id}', [Actualite::class, 'update'])->name('update');
         Route::delete('/{id}', [Actualite::class, 'destroy'])->name('destroy');
         Route::patch('/{id}/statut', [Actualite::class, 'changeStatut'])->name('statut');
+        Route::middleware('editorial')->group(function () {
+            Route::patch('/{id}/valider', [Actualite::class, 'valider'])->name('valider');
+            Route::patch('/{id}/rejeter', [Actualite::class, 'rejeter'])->name('rejeter');
+        });
     });
 
+
+    // Nécrologie (avis de décès)
+    Route::prefix('necrologie')->name('necrologie.')->group(function () {
+        Route::get('/', [AdminNecrologie::class, 'index'])->name('index');
+        Route::get('/create', [AdminNecrologie::class, 'create'])->name('create');
+        Route::post('/', [AdminNecrologie::class, 'store'])->name('store');
+        Route::get('/{id}/edit', [AdminNecrologie::class, 'edit'])->name('edit');
+        Route::put('/{id}', [AdminNecrologie::class, 'update'])->name('update');
+        Route::delete('/{id}', [AdminNecrologie::class, 'destroy'])->name('destroy');
+        Route::middleware('editorial')->group(function () {
+            Route::patch('/{id}/valider', [AdminNecrologie::class, 'valider'])->name('valider');
+            Route::patch('/{id}/rejeter', [AdminNecrologie::class, 'rejeter'])->name('rejeter');
+        });
+    });
 
     // Pages
     Route::get('/pages', [AdminController::class, 'pages'])->name('pages');

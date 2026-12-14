@@ -12,6 +12,15 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, SoftDeletes;
 
+    public const ROLE_RESPONSABLE_EDITORIAL = 'responsable_editorial';
+
+    /** Rôles proposés dans l'administration (valeur => libellé). */
+    public const ROLES = [
+        'admin' => 'Administrateur',
+        'moderateur' => 'Modérateur',
+        'responsable_editorial' => 'Responsable éditorial',
+    ];
+
     protected $fillable = [
         'nom_complet',
         'email',
@@ -97,6 +106,25 @@ class User extends Authenticatable
     public function isModerateur(): bool
     {
         return $this->role === 'moderateur';
+    }
+
+    public function isResponsableEditorial(): bool
+    {
+        return $this->role === self::ROLE_RESPONSABLE_EDITORIAL;
+    }
+
+    /**
+     * Seul le Responsable éditorial valide et publie les contenus publics
+     * (actualités, avis de décès...).
+     */
+    public function canPublish(): bool
+    {
+        return $this->isResponsableEditorial();
+    }
+
+    public function getRoleLabelAttribute(): string
+    {
+        return self::ROLES[$this->role] ?? ucfirst((string) $this->role);
     }
 
     public function isMembre(): bool

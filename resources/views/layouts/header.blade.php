@@ -35,6 +35,9 @@
                 <li class="nav-item {{ request()->routeIs('actualites*') ? 'active' : '' }}">
                     <a href="{{ route('actualites') }}" class="nav-link">Actualités</a>
                 </li>
+                <li class="nav-item {{ request()->routeIs('necrologie*') ? 'active' : '' }}">
+                    <a href="{{ route('necrologie') }}" class="nav-link">Nécrologie</a>
+                </li>
                 <li class="nav-item {{ request()->routeIs('contact') ? 'active' : '' }}">
                     <a href="{{ route('contact') }}" class="nav-link">Contact</a>
                 </li>

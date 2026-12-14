@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Actualite;
+use App\Support\Editorial;
 use App\Support\PublicUpload;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
@@ -81,6 +82,9 @@ class ActualiteService
         $data['epingle'] = $data['epingle'] ?? false;
         $data['vues'] = 0;
 
+        // Circuit de validation : seul le Responsable éditorial publie
+        $data = array_merge($data, Editorial::statutPayload($data['statut'] ?? 'brouillon'));
+
         // Ajout de l'utilisateur connecté
         if (Auth::check()) {
             $data['user_id'] = Auth::id();
@@ -124,6 +128,12 @@ class ActualiteService
             if (isset($data[$field])) {
                 $data[$field] = filter_var($data[$field], FILTER_VALIDATE_BOOLEAN);
             }
+        }
+
+        // Circuit de validation : une modification faite par un autre
+        // utilisateur que le Responsable éditorial repasse « en attente ».
+        if (isset($data['statut'])) {
+            $data = array_merge($data, Editorial::statutPayload($data['statut']));
         }
 
         $actualite->update($data);
@@ -194,11 +204,11 @@ class ActualiteService
             return null;
         }
 
-        if (!in_array($statut, ['brouillon', 'publie', 'archive'])) {
+        if (!in_array($statut, ['brouillon', 'en_attente', 'publie', 'archive'])) {
             return null;
         }
 
-        $actualite->statut = $statut;
+        $actualite->fill(Editorial::statutPayload($statut));
         $actualite->save();
 
         return $actualite->fresh();

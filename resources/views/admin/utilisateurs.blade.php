@@ -247,6 +247,11 @@
             color: var(--blue);
         }
 
+        .role--responsable_editorial {
+            background: #fff8e1;
+            color: #b26a00;
+        }
+
         .role--moderateur {
             background: var(--purple-light);
             color: var(--purple);
@@ -526,6 +531,7 @@
             <option value="">Tous les rôles</option>
             <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
             <option value="moderateur" {{ request('role') == 'moderateur' ? 'selected' : '' }}>Modérateur</option>
+            <option value="responsable_editorial" {{ request('role') == 'responsable_editorial' ? 'selected' : '' }}>Responsable éditorial</option>
         </select>
         <select class="filter-input" name="statut">
             <option value="">Tous les statuts</option>
@@ -565,7 +571,7 @@
                             </div>
                         </div>
                     </td>
-                    <td><span class="role-badge role--{{ $user->role }}">{{ ucfirst($user->role) }}</span></td>
+                    <td><span class="role-badge role--{{ $user->role }}">{{ $user->role_label }}</span></td>
                     <td><span class="status-badge status--{{ $user->statut }}">{{ ucfirst($user->statut) }}</span></td>
                     <td style="font-size:.78rem;color:var(--text-light);">
                         {{ optional($user->created_at)->format('d M Y') }}</td>
@@ -651,6 +657,7 @@
                                 <label class="form-label">Rôle</label>
                                 <select name="role" class="form-select" required>
                                     <option value="moderateur">Modérateur</option>
+                                    <option value="responsable_editorial">Responsable éditorial (valide les publications)</option>
                                     <option value="admin">Administrateur</option>
                                 </select>
                             </div>
@@ -733,6 +740,8 @@
                                     <select name="role" class="form-select">
                                         <option value="moderateur" {{ $user->role == 'moderateur' ? 'selected' : '' }}>
                                             Modérateur</option>
+                                        <option value="responsable_editorial" {{ $user->role == 'responsable_editorial' ? 'selected' : '' }}>
+                                            Responsable éditorial</option>
                                         <option value="admin" {{ $user->role == 'admin' ? 'selected' : '' }}>
                                             Administrateur
                                         </option>

@@ -672,9 +672,16 @@
                     <button type="submit" name="statut" value="brouillon" class="btn-draft">
                         <i class="fas fa-save"></i> Enregistrer brouillon
                     </button>
-                    <button type="submit" name="statut" value="publie" class="btn-primary">
-                        <i class="fas fa-paper-plane"></i> Publier l'actualité
-                    </button>
+                    @if (Auth::user()->canPublish())
+                        <button type="submit" name="statut" value="publie" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Publier l'actualité
+                        </button>
+                    @else
+                        <button type="submit" name="statut" value="en_attente" class="btn-primary"
+                            title="Le Responsable éditorial validera la publication">
+                            <i class="fas fa-paper-plane"></i> Soumettre pour validation
+                        </button>
+                    @endif
                 </div>
             </form>
         </div>

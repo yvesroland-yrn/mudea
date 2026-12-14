@@ -511,6 +511,23 @@
                 class="nav-item {{ request()->routeIs('admin.actualites*') ? 'active' : '' }}">
                 <span class="nav-icon"><i class="fas fa-newspaper"></i></span>
                 <span>Actualités</span>
+                @if (Auth::user()->canPublish())
+                    @php $actuEnAttente = \App\Models\Actualite::enAttente()->count(); @endphp
+                    @if ($actuEnAttente > 0)
+                        <span class="nav-badge" title="En attente de validation">{{ $actuEnAttente }}</span>
+                    @endif
+                @endif
+            </a>
+            <a href="{{ route('admin.necrologie.index') }}"
+                class="nav-item {{ request()->routeIs('admin.necrologie*') ? 'active' : '' }}">
+                <span class="nav-icon"><i class="fas fa-dove"></i></span>
+                <span>Nécrologie</span>
+                @if (Auth::user()->canPublish())
+                    @php $necroEnAttente = \App\Models\Necrologie::enAttente()->count(); @endphp
+                    @if ($necroEnAttente > 0)
+                        <span class="nav-badge" title="En attente de validation">{{ $necroEnAttente }}</span>
+                    @endif
+                @endif
             </a>
             <!-- <a href="{{ route('admin.pages') }}"
                 class="nav-item {{ request()->routeIs('admin.pages*') ? 'active' : '' }}">
@@ -554,7 +571,7 @@
 
             <div class="nav-separator"></div>
 
-            @if (Auth::user()->role !== 'moderateur')
+            @if (Auth::user()->isAdmin())
                 <a href="{{ route('admin.utilisateurs') }}"
                     class="nav-item {{ request()->routeIs('admin.utilisateurs*') ? 'active' : '' }}">
                     <span class="nav-icon"><i class="fas fa-users"></i></span>

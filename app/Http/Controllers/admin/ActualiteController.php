@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ActualiteRequest;
 use App\Services\ActualiteService;
+use App\Support\Editorial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -64,7 +65,7 @@ class ActualiteController extends Controller
 
         return redirect()
             ->route('admin.actualites.index')
-            ->with('success', 'L\'actualité a été créée avec succès.');
+            ->with('success', $this->messageStatut($actualite->statut, 'créée'));
     }
 
     /**
@@ -116,7 +117,7 @@ class ActualiteController extends Controller
 
         return redirect()
             ->route('admin.actualites.index')
-            ->with('success', 'L\'actualité a été mise à jour avec succès.');
+            ->with('success', $this->messageStatut($actualite->statut, 'mise à jour'));
     }
 
     /**
@@ -143,8 +144,15 @@ class ActualiteController extends Controller
     public function changeStatut(Request $request, int $id)
     {
         $request->validate([
-            'statut' => 'required|in:brouillon,publie,archive',
+            'statut' => 'required|in:brouillon,en_attente,publie,archive',
         ]);
+
+        if ($request->statut === 'publie' && !Editorial::canPublish()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Seul le Responsable éditorial peut publier.',
+            ], 403);
+        }
 
         $actualite = $this->actualiteService->changeStatut($id, $request->statut);
 
@@ -153,5 +161,42 @@ class ActualiteController extends Controller
         }
 
         return response()->json(['success' => true]);
+    }
+
+    /**
+     * Valider et publier une actualité (Responsable éditorial uniquement)
+     */
+    public function valider(int $id)
+    {
+        $actualite = $this->actualiteService->changeStatut($id, Editorial::PUBLIE);
+
+        return redirect()
+            ->back()
+            ->with($actualite ? 'success' : 'error', $actualite
+                ? 'L\'actualité a été validée et publiée sur le site.'
+                : 'Actualité non trouvée.');
+    }
+
+    /**
+     * Refuser une actualité : elle repasse en brouillon (Responsable éditorial uniquement)
+     */
+    public function rejeter(int $id)
+    {
+        $actualite = $this->actualiteService->changeStatut($id, 'brouillon');
+
+        return redirect()
+            ->back()
+            ->with($actualite ? 'success' : 'error', $actualite
+                ? 'L\'actualité a été renvoyée en brouillon pour correction.'
+                : 'Actualité non trouvée.');
+    }
+
+    private function messageStatut(string $statut, string $action): string
+    {
+        if ($statut === Editorial::EN_ATTENTE) {
+            return "L'actualité a été {$action} et transmise au Responsable éditorial pour validation.";
+        }
+
+        return "L'actualité a été {$action} avec succès.";
     }
 }

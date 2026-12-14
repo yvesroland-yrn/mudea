@@ -206,7 +206,7 @@ class AdminController extends Controller
                 Rule::unique('users', 'email')->ignore($user?->id),
             ],
             'telephone' => 'nullable|string|max:25',
-            'role' => $isUpdate ? 'required|in:admin,moderateur' : 'required|in:admin,moderateur',
+            'role' => 'required|in:' . implode(',', array_keys(\App\Models\User::ROLES)),
             'statut' => $isUpdate ? 'required|in:actif,inactif' : 'nullable|in:actif,inactif',
             'password' => $isUpdate ? 'nullable|string|min:8|confirmed' : 'required|string|min:8|confirmed',
         ], [
