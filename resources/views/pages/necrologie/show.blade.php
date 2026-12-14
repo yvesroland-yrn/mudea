@@ -7,17 +7,22 @@
 @endpush
 
 @section('content')
-    <section class="necro-hero">
-        <div class="necro-eyebrow"><i class="fas fa-dove"></i> Avis de décès</div>
-        <h1>{{ $avis->nom_complet }}</h1>
-        <p>
-            @if ($avis->date_naissance)
+    <section class="hero-split">
+        <div class="hero-left">
+            <p class="hero-subtitle">Avis de décès</p>
+            <h1 class="hero-title">{{ $avis->nom_complet }}</h1>
+            <div class="hero-accent-line"></div>
+            <p class="hero-desc">@if ($avis->date_naissance)
                 {{ $avis->date_naissance->locale('fr')->translatedFormat('d F Y') }} – {{ $avis->date_deces->locale('fr')->translatedFormat('d F Y') }}
                 @if ($avis->age !== null) ({{ $avis->age }} ans) @endif
             @else
                 Décédé(e) le {{ $avis->date_deces->locale('fr')->translatedFormat('d F Y') }}
-            @endif
-        </p>
+            @endif</p>
+        </div>
+        <div class="hero-right">
+            <img src="{{ asset('images/hero-ande.png') }}" alt="Village d'Andé" onerror="this.style.display='none'">
+            <div class="hero-right-overlay"></div>
+        </div>
     </section>
 
     <div class="necro-wrap">
@@ -67,7 +72,7 @@
         </div>
 
         @if ($autres->isNotEmpty())
-            <h2 style="font-size:1.1rem; font-weight:800; margin:56px 0 18px;">Autres avis</h2>
+            <h2 class="sec-title" style="margin-top:48px;"><i class="fas fa-dove"></i> Autres avis</h2>
             <div class="necro-grid-public">
                 @foreach ($autres as $a)
                     <a href="{{ route('necrologie.detail', $a->slug) }}" class="necro-tile">
