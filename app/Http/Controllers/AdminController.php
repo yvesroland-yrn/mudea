@@ -195,6 +195,95 @@ class AdminController extends Controller
         }
     }
 
+    public function replyMessage(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'reply' => 'required|string|min:10',
+            'attachments' => 'nullable|array',
+            'attachments.*' => 'file|max:10240',
+        ], [
+            'reply.required' => 'La réponse est requise.',
+            'reply.min' => 'La réponse doit contenir au moins 10 caractères.',
+            'attachments.*.file' => 'Le fichier doit être valide.',
+            'attachments.*.max' => 'Le fichier ne doit pas dépasser 10 Mo.',
+        ]);
+
+        $message = Message::findOrFail($id);
+
+        if (empty($message->email)) {
+            return redirect()->route('admin.messages', ['id' => $id])->with('error', 'Aucune adresse email disponible pour ce message.');
+        }
+
+        // Pièces jointes : enregistrées dans public/upload/message-replies (comme les autres fichiers du site)
+        $attachmentNames = [];
+        $attachmentPaths = [];
+
+        foreach ($request->file('attachments', []) as $file) {
+            $attachmentNames[] = (string) $file->getClientOriginalName();
+            $attachmentPaths[] = public_path(PublicUpload::store($file, 'message-replies'));
+        }
+
+        try {
+            $nom = trim(($message->prenom ?? '') . ' ' . ($message->nom ?? '')) ?: 'Utilisateur';
+
+            Mail::to($message->email)->send(new AnswerContactMail(
+                $nom,
+                $validated['reply'],
+                'Re: ' . $message->objet,
+                $attachmentNames,
+                $attachmentPaths
+            ));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->route('admin.messages', ['id' => $id])->with('error', 'Erreur lors de l\'envoi de l\'email : ' . $e->getMessage());
+        }
+
+        $message->markAsTraite();
+
+        return redirect()->route('admin.messages', ['id' => $id])->with('success', 'Réponse envoyée avec succès.');
+    }
+
+    public function destroyMessage($id)
+    {
+        $message = Message::findOrFail($id);
+
+        $message->delete(); // suppression douce (SoftDeletes) : le fichier joint est conservé
+
+        return redirect()->route('admin.messages')->with('success', 'Message supprimé avec succès.');
+    }
+
+    public function downloadAttachment($id, $action = 'download')
+    {
+        $message = Message::findOrFail($id);
+
+        if (empty($message->fichier) || str_contains($message->fichier, '..')) {
+            return redirect()->route('admin.messages', ['id' => $id])->with('error', 'Aucun fichier disponible pour ce message.');
+        }
+
+        // Nouveaux fichiers : public/upload/... ; anciens fichiers : storage/app/public/...
+        $filePath = null;
+        foreach ([public_path($message->fichier), storage_path('app/public/' . $message->fichier)] as $candidate) {
+            if (is_file($candidate)) {
+                $filePath = $candidate;
+                break;
+            }
+        }
+
+        if (!$filePath) {
+            return redirect()->route('admin.messages', ['id' => $id])->with('error', 'Le fichier n\'existe pas.');
+        }
+
+        $fileName = basename($message->fichier);
+        $extension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+        if ($action === 'view' && in_array($extension, ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
+            return response()->file($filePath);
+        }
+
+        return response()->download($filePath, $fileName);
+    }
+
     protected function validateUtilisateur(Request $request, ?User $user = null): array
     {
         $isUpdate = $user !== null;
