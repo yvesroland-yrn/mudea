@@ -27,6 +27,16 @@
 
 <div id="mudea-chatbox" class="mudea-chatbox">
 
+    {{-- Bulle WhatsApp : ouvre le groupe MUDEA (lien modifiable dans Admin > Paramètres) --}}
+    @if (!empty($whatsappGroupe))
+        <a href="{{ $whatsappGroupe }}" class="mudea-whatsapp-bubble" target="_blank" rel="noopener"
+            aria-label="Rejoindre le groupe WhatsApp MUDEA">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span class="mudea-whatsapp-bubble-ping" aria-hidden="true"></span>
+            <span class="mudea-whatsapp-bubble-tip">Rejoindre le groupe WhatsApp</span>
+        </a>
+    @endif
+
     {{-- Bulle flottante (état fermé) --}}
     <button type="button" id="mudea-chatbox-bubble" class="mudea-chatbox-bubble" aria-label="Ouvrir le chat MUDEA">
         <i class="fa-solid fa-comments"></i>
@@ -171,8 +181,78 @@
         }
     }
 
-    .mudea-chatbox.is-open .mudea-chatbox-bubble {
+    .mudea-chatbox.is-open .mudea-chatbox-bubble,
+    .mudea-chatbox.is-open .mudea-whatsapp-bubble {
         display: none;
+    }
+
+    /* ---------- Bulle WhatsApp (au-dessus de la bulle du chat) ---------- */
+    .mudea-whatsapp-bubble {
+        position: absolute;
+        right: 0;
+        bottom: 74px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #25d366, #128c4a);
+        color: #fff;
+        font-size: 1.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 8px 22px rgba(18, 140, 74, 0.38);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mudea-whatsapp-bubble:hover {
+        color: #fff;
+        transform: scale(1.07) translateY(-1px);
+        box-shadow: 0 12px 26px rgba(18, 140, 74, 0.45);
+    }
+
+    .mudea-whatsapp-bubble:active {
+        transform: scale(0.96);
+    }
+
+    .mudea-whatsapp-bubble-ping {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid #25d366;
+        animation: mudea-ping 2.2s ease-out infinite;
+        animation-delay: 1.1s;
+    }
+
+    .mudea-whatsapp-bubble-tip {
+        position: absolute;
+        right: 72px;
+        top: 50%;
+        transform: translate(8px, -50%);
+        white-space: nowrap;
+        background: #fff;
+        color: #128c4a;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 999px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .mudea-whatsapp-bubble:hover .mudea-whatsapp-bubble-tip,
+    .mudea-whatsapp-bubble:focus-visible .mudea-whatsapp-bubble-tip {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(0, -50%);
+    }
+
+    .mudea-whatsapp-bubble:focus-visible {
+        outline: 2px solid var(--chat-gold);
+        outline-offset: 2px;
     }
 
     /* ---------- Fenêtre de chat ---------- */
@@ -510,6 +590,7 @@
     @media (prefers-reduced-motion: reduce) {
 
         .mudea-chatbox-bubble-ping,
+        .mudea-whatsapp-bubble-ping,
         .mudea-chatbox-bubble-badge,
         .mudea-chatbox-status-dot,
         .mudea-msg,
@@ -519,6 +600,7 @@
 
         .mudea-chatbox-window,
         .mudea-chatbox-bubble,
+        .mudea-whatsapp-bubble,
         .mudea-chatbox-quickreply,
         .mudea-chatbox-send {
             transition: none !important;
@@ -530,6 +612,13 @@
         .mudea-chatbox {
             right: 14px;
             bottom: 14px;
+        }
+
+        .mudea-whatsapp-bubble {
+            width: 54px;
+            height: 54px;
+            bottom: 68px;
+            right: 3px;
         }
 
         .mudea-chatbox-window {

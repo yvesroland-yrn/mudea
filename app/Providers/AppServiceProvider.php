@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Lien du groupe WhatsApp (modifiable dans Admin > Paramètres), partagé avec les pages publiques.
-        View::composer(['layouts.header', 'layouts.footer'], function ($view) {
+        View::composer(['layouts.header', 'layouts.footer', 'layouts.chatbot'], function ($view) {
             static $lien = false;
             if ($lien === false) {
                 try {
