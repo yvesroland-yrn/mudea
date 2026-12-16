@@ -197,6 +197,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/parametres', [AdminController::class, 'parametres'])->name('parametres');
     Route::post('/parametres/profil', [AdminController::class, 'updateProfile'])->name('parametres.profile.update');
     Route::post('/parametres/mot-de-passe', [AdminController::class, 'updatePassword'])->name('parametres.password.update');
+    Route::post('/parametres/whatsapp', [AdminController::class, 'updateWhatsapp'])->middleware('admin')->name('parametres.whatsapp.update');
 
 
     // Statistiques

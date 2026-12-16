@@ -284,6 +284,9 @@
         <nav class="params-nav">
             <a href="#general" class="params-nav-item"><i class="fas fa-globe"></i> Général</a>
             <a href="#security" class="params-nav-item"><i class="fas fa-shield-halved"></i> Sécurité</a>
+            @if (Auth::user()->isAdmin())
+                <a href="#whatsapp" class="params-nav-item"><i class="fab fa-whatsapp"></i> Groupe WhatsApp</a>
+            @endif
         </nav>
         <div>
             <div class="params-section" id="general">
@@ -319,6 +322,23 @@
                     <button type="submit" class="btn-save"><i class="fas fa-floppy-disk"></i> Mettre à jour</button>
                 </form>
             </div>
+
+            @if (Auth::user()->isAdmin())
+                <div class="params-section" id="whatsapp">
+                    <div class="params-section-title">Groupe WhatsApp</div>
+                    <p style="margin: 0 0 16px; color: var(--text-mid); font-size: 14px;">
+                        Collez ici le lien d'invitation du groupe (dans WhatsApp : infos du groupe &gt; Inviter via un lien &gt; Copier le lien).
+                        Le bouton « Adhérer » en haut du site ouvrira ce groupe. Laissez vide pour qu'il renvoie vers la page Contact.
+                    </p>
+                    <form action="{{ route('admin.parametres.whatsapp.update') }}" method="POST">
+                        @csrf
+                        <div class="form-group"><label class="form-label">Lien du groupe</label><input class="form-input"
+                                type="url" name="whatsapp_groupe" placeholder="https://chat.whatsapp.com/..."
+                                value="{{ old('whatsapp_groupe', $whatsappGroupe) }}"></div>
+                        <button type="submit" class="btn-save"><i class="fas fa-floppy-disk"></i> Enregistrer</button>
+                    </form>
+                </div>
+            @endif
 
         </div>
     </div>

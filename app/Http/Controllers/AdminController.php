@@ -6,6 +6,7 @@ use App\Mail\AnswerContactMail;
 use App\Models\Actualite;
 use App\Models\BureauMember;
 use App\Models\Message;
+use App\Models\Parametre;
 use App\Models\Projet;
 use App\Models\User;
 use App\Support\PublicUpload;
@@ -330,7 +331,30 @@ class AdminController extends Controller
     {
         return view('admin.parametres', [
             'currentUser' => Auth::user(),
+            'whatsappGroupe' => Parametre::whatsappGroupe(),
         ]);
+    }
+
+    public function updateWhatsapp(Request $request)
+    {
+        $validated = $request->validate([
+            'whatsapp_groupe' => ['nullable', 'url', 'max:255', 'starts_with:https://chat.whatsapp.com/'],
+        ], [
+            'whatsapp_groupe.url' => 'Le lien du groupe WhatsApp doit être une adresse valide.',
+            'whatsapp_groupe.starts_with' => 'Le lien doit être un lien d\'invitation de groupe (https://chat.whatsapp.com/...).',
+        ]);
+
+        Parametre::updateOrCreate(
+            ['cle' => 'whatsapp_groupe'],
+            [
+                'valeur' => $validated['whatsapp_groupe'] ?? null,
+                'type' => 'text',
+                'groupe' => 'reseaux',
+                'description' => 'Lien d\'invitation du groupe WhatsApp MUDEA',
+            ]
+        );
+
+        return redirect()->route('admin.parametres')->with('success', 'Lien du groupe WhatsApp enregistré.');
     }
 
     public function updateProfile(Request $request)

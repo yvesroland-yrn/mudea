@@ -42,4 +42,14 @@ class Parametre extends Model
             ['valeur' => $valeur]
         );
     }
+
+    /** Lien du groupe WhatsApp MUDEA utilisé tant qu'aucun autre n'est enregistré dans Admin > Paramètres. */
+    public const WHATSAPP_GROUPE_DEFAUT = 'https://chat.whatsapp.com/CltCUz5PUcT9z9uCbCeLkG';
+
+    public static function whatsappGroupe(): ?string
+    {
+        $lien = self::getValeur('whatsapp_groupe', self::WHATSAPP_GROUPE_DEFAUT);
+
+        return is_string($lien) && $lien !== '' ? $lien : null;
+    }
 }
